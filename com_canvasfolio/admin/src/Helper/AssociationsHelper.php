@@ -1,4 +1,11 @@
 <?php
+/**
+ * @package     Joomla.Administrator
+ * @subpackage  com_canvasfolio
+ *
+ * @copyright   (C) 2026 Roland Lüthi
+ * @license     GNU General Public License version 2 or later; see LICENSE.txt
+ */
 
 namespace RolandLuthi\Component\Canvasfolio\Administrator\Helper;
 
@@ -90,7 +97,7 @@ class AssociationsHelper extends AssociationExtensionHelper
         return [];
     }
 
-    public function getAssociations($typeName, $id)
+    public function getAssociations($typeName, $id, $ge = false)
     {
         $type = $this->getType($typeName);
 
@@ -198,6 +205,7 @@ class AssociationsHelper extends AssociationExtensionHelper
                 $fields['alias']           = 'a.alias';
                 $fields['state']           = 'a.state';
                 $fields['catid']           = 'a.catid';
+                $fields['language']        = 'a.language';
                 $fields['access']          = 'a.access';
                 $fields['ordering']        = 'a.ordering';
                 $fields['created_user_id'] = 'a.created_by';
