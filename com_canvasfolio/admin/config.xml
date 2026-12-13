@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<config>
+    <fields name="params">
+        <fieldset
+            name="basic"
+            label="COM_CANVASFOLIO_CONFIG_DISPLAY"
+        >
+            <field
+                name="project_display_mode"
+                type="list"
+                label="COM_CANVASFOLIO_PROJECT_DISPLAY_MODE"
+                default="slider"
+            >
+                <option value="slider">
+                    COM_CANVASFOLIO_DISPLAY_SLIDER
+                </option>
+                <option value="lightbox">
+                    COM_CANVASFOLIO_DISPLAY_LIGHTBOX
+                </option>
+            </field>
+        </fieldset>
+    </fields>
+    <fields name="rules">
+        <fieldset
+            name="permissions"
+            label="JCONFIG_PERMISSIONS_LABEL"
+            description="JCONFIG_PERMISSIONS_DESC"
+        >
+            <field
+                name="rules"
+                type="rules"
+                label="JCONFIG_PERMISSIONS_LABEL"
+                class="inputbox"
+                validate="rules"
+                filter="rules"
+                component="com_canvasfolio"
+                section="component"
+            />
+        </fieldset>
+    </fields>
+</config>

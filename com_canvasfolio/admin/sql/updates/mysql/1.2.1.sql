@@ -1,0 +1,2 @@
+-- Canvasfolio 1.2.1
+-- Fixes com_associations GROUP BY/SELECT error and category/project associations.

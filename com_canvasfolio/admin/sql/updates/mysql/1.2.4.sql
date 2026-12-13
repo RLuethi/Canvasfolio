@@ -1,0 +1,2 @@
+-- Canvasfolio 1.2.4
+-- Clean Joomla #__associations integration for categories and projects; images linked via entry_id.

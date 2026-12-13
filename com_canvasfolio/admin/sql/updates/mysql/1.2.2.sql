@@ -1,0 +1,2 @@
+-- Canvasfolio 1.2.2
+-- Ensures category and project associations are written to #__associations.

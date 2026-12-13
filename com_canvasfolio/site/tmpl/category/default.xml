@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<metadata>
+    <layout title="COM_CANVASFOLIO_CATEGORY_VIEW_DEFAULT_TITLE">
+        <message>COM_CANVASFOLIO_CATEGORY_VIEW_DEFAULT_DESC</message>
+    </layout>
+    <fields name="request">
+        <fieldset name="request" label="COM_CANVASFOLIO_CATEGORY_OPTIONS">
+            <field name="id" type="category" extension="com_canvasfolio" label="COM_CANVASFOLIO_SELECT_CATEGORY" required="true" />
+        </fieldset>
+    </fields>
+</metadata>

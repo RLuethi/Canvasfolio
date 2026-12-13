@@ -1,0 +1,2 @@
+-- Canvasfolio 1.1.9
+-- Fixes multilingual association form fields and model saving.

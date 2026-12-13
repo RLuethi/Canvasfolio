@@ -1,0 +1,29 @@
+{
+  "$schema": "https://developer.joomla.org/schemas/json-schema/web_assets.json",
+  "name": "com_canvasfolio",
+  "version": "1.1.7",
+  "description": "Canvasfolio frontend assets",
+  "license": "GPL-2.0+",
+  "assets": [
+    {
+      "name": "com_canvasfolio.site",
+      "type": "style",
+      "uri": "com_canvasfolio/canvasfolio.css",
+      "version": "1.1.7"
+    },
+    {
+      "name": "com_canvasfolio.lightbox",
+      "type": "script",
+      "uri": "com_canvasfolio/lightbox.js",
+      "attributes": { "defer": true },
+      "version": "1.1.7"
+    },
+    {
+      "name": "com_canvasfolio.slider",
+      "type": "script",
+      "uri": "com_canvasfolio/slider.js",
+      "attributes": { "defer": true },
+      "version": "1.1.7"
+    }
+  ]
+}

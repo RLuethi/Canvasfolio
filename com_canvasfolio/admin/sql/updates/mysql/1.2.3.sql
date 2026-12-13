@@ -1,0 +1,2 @@
+-- Canvasfolio 1.2.3
+-- Deterministic MD5 key and full #__associations persistence for categories.

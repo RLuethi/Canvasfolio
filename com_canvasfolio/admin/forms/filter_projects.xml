@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<form addfieldprefix="Joomla\Component\Categories\Administrator\Field">
+    <field name="filter_search" type="text" label="JSEARCH_FILTER" description="JSEARCH_FILTER" hint="JSEARCH_FILTER" />
+    <field
+    name="filter_catid"
+    type="category"
+    label="JCATEGORY"
+    extension="com_canvasfolio"
+    default=""
+    onchange="this.form.submit();"
+>
+    <option value="">JOPTION_SELECT_CATEGORY</option>
+</field>
+    <field name="filter_state" type="status" label="JSTATUS" onchange="this.form.submit();">
+        <option value="">JOPTION_SELECT_PUBLISHED</option>
+    </field>
+    <field name="filter_language" type="contentlanguage" label="JFIELD_LANGUAGE_LABEL" onchange="this.form.submit();">
+        <option value="">JOPTION_SELECT_LANGUAGE</option>
+    </field>
+    <field name="fullordering" type="list" label="JGLOBAL_SORT_BY" onchange="this.form.submit();">
+        <option value="a.title ASC">JGLOBAL_TITLE_ASC</option>
+        <option value="a.title DESC">JGLOBAL_TITLE_DESC</option>
+        <option value="a.id ASC">JGRID_HEADING_ID_ASC</option>
+        <option value="a.id DESC">JGRID_HEADING_ID_DESC</option>
+        <option value="a.created DESC">JDATE_DESC</option>
+        <option value="a.created ASC">JDATE_ASC</option>
+    </field>
+    <field name="limit" type="limitbox" label="JGLOBAL_LIST_LIMIT" default="20" onchange="this.form.submit();" />
+</form>

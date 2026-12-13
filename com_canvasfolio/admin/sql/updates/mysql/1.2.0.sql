@@ -1,0 +1,2 @@
+-- Canvasfolio 1.2.0
+-- Fixes com_associations image SELECT columns and association saving.
