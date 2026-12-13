@@ -25,10 +25,23 @@ $wa->useScript('keepalive')
 $app   = Factory::getApplication();
 $input = $app->getInput();
 
-$assoc          = Associations::isEnabled();
-$extensionassoc = \array_key_exists('item_associations', $this->form->getFieldsets());
+$assoc         = Associations::isEnabled();
+$assocFieldset = $this->form->getFieldset('item_associations');
+$assocGroup    = $this->form->getGroup('associations');
+$hasAssocData  = \array_key_exists('item_associations', $this->form->getFieldsets())
+    || !empty($assocFieldset)
+    || !empty($assocGroup);
 
-$this->ignore_fieldsets = ['jmetadata', 'item_associations', 'details', 'publishing', 'rules'];
+// 'basic' bleibt absichtlich draußen, damit der Tab "Optionen" aus joomla.edit.params gerendert wird.
+$this->ignore_fieldsets = [
+    'jmetadata',
+    'item_associations',
+    'details',
+    'publishing',
+    'rules',
+    'category',
+    'general',
+];
 $this->useCoreUI        = true;
 
 $isModal = $input->get('layout') === 'modal';
@@ -38,7 +51,7 @@ $tmpl    = $isModal || $input->get('tmpl', '', 'cmd') === 'component' ? '&tmpl=c
 $assocGroupMap       = [];
 $associationsContext = 'com_categories.item';
 
-if ($assoc && $extensionassoc) {
+if ($assoc) {
     if (!empty($this->item->associations) && \is_array($this->item->associations)) {
         foreach ($this->item->associations as $langTag => $assocId) {
             if ((int) $assocId > 0) {
@@ -50,7 +63,6 @@ if ($assoc && $extensionassoc) {
     $db = Factory::getContainer()->get('DatabaseDriver');
 
     $idField      = $this->form->getField('id');
-    $assocFields  = $this->form->getFieldset('item_associations');
     $candidateIds = [];
 
     if (!empty($this->item->id) && (int) $this->item->id > 0) {
@@ -61,11 +73,19 @@ if ($assoc && $extensionassoc) {
         $candidateIds[] = (int) $idField->value;
     }
 
-    foreach ($assocFields as $field) {
+    foreach ((array) $assocFieldset as $field) {
         $val = (int) $field->value;
 
         if ($val > 0) {
             $candidateIds[] = $val;
+        }
+    }
+
+    if (!empty($this->item->associations) && \is_array($this->item->associations)) {
+        foreach ($this->item->associations as $assocId) {
+            if ((int) $assocId > 0) {
+                $candidateIds[] = (int) $assocId;
+            }
         }
     }
 
@@ -185,7 +205,7 @@ if ($encodedAssocMap === false) {
 
         <?php echo LayoutHelper::render('joomla.edit.params', $this); ?>
 
-        <?php if (!$isModal && $assoc && $extensionassoc) : ?>
+        <?php if (!$isModal && $assoc && $hasAssocData) : ?>
             <?php echo HTMLHelper::_('uitab.addTab', 'myTab', 'associations', Text::_('JGLOBAL_FIELDSET_ASSOCIATIONS')); ?>
             <fieldset id="fieldset-associations" class="options-form">
                 <legend><?php echo Text::_('JGLOBAL_FIELDSET_ASSOCIATIONS'); ?></legend>
@@ -194,7 +214,7 @@ if ($encodedAssocMap === false) {
                 </div>
             </fieldset>
             <?php echo HTMLHelper::_('uitab.endTab'); ?>
-        <?php elseif ($isModal && $assoc && $extensionassoc) : ?>
+        <?php elseif ($isModal && $assoc && $hasAssocData) : ?>
             <div class="hidden"><?php echo LayoutHelper::render('joomla.edit.associations', $this); ?></div>
         <?php endif; ?>
 
