@@ -47,11 +47,11 @@ class CategoryModel extends AdminModel
     public $typeAlias = 'com_canvasfolio.category';
 
     /**
-     * Context in #__associations (not com_categories.item).
+     * Context in #__associations (com_categories.item).
      *
      * @var  string
      */
-    protected $associationsContext = 'com_canvasfolio.category.item';
+   protected $associationsContext = 'com_categories.item';
 
     /**
      * Method to test whether a record can be deleted.
@@ -171,9 +171,9 @@ class CategoryModel extends AdminModel
 
         $result->associations = [];
 
-        if ($this->getAssoc() && !empty($result->id)) {
+         if ($this->getAssoc() && !empty($result->id)) {
             $associations = Associations::getAssociations(
-                'com_canvasfolio',
+                'com_categories',
                 '#__categories',
                 $this->associationsContext,
                 (int) $result->id,
