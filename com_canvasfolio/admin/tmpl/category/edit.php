@@ -35,14 +35,27 @@ $isModal = $input->get('layout') === 'modal';
 $layout  = $isModal ? 'modal' : 'edit';
 $tmpl    = $isModal || $input->get('tmpl', '', 'cmd') === 'component' ? '&tmpl=component' : '';
 
-$assocGroupMap = [];
+$assocGroupMap       = [];
+$associationsContext = 'com_categories.item';
 
 if ($assoc && $extensionassoc) {
+    if (!empty($this->item->associations) && \is_array($this->item->associations)) {
+        foreach ($this->item->associations as $langTag => $assocId) {
+            if ((int) $assocId > 0) {
+                $this->form->setValue((string) $langTag, 'associations', (int) $assocId);
+            }
+        }
+    }
+
     $db = Factory::getContainer()->get('DatabaseDriver');
 
-    $idField = $this->form->getField('id');
-    $assocFields = $this->form->getFieldset('item_associations');
+    $idField      = $this->form->getField('id');
+    $assocFields  = $this->form->getFieldset('item_associations');
     $candidateIds = [];
+
+    if (!empty($this->item->id) && (int) $this->item->id > 0) {
+        $candidateIds[] = (int) $this->item->id;
+    }
 
     if ($idField && (int) $idField->value > 0) {
         $candidateIds[] = (int) $idField->value;
@@ -62,7 +75,7 @@ if ($assoc && $extensionassoc) {
         $query = $db->getQuery(true)
             ->select($db->quoteName('key'))
             ->from($db->quoteName('#__associations'))
-            ->where($db->quoteName('context') . ' = ' . $db->quote('com_canvasfolio.category.item'))
+            ->where($db->quoteName('context') . ' = ' . $db->quote($associationsContext))
             ->whereIn($db->quoteName('id'), $candidateIds);
         $db->setQuery($query);
         $keys = array_values(array_filter(array_unique((array) $db->loadColumn())));
@@ -80,7 +93,7 @@ if ($assoc && $extensionassoc) {
                     $db->quoteName('#__categories', 'c'),
                     $db->quoteName('c.id') . ' = ' . $db->quoteName('a.id')
                 )
-                ->where($db->quoteName('a.context') . ' = ' . $db->quote('com_canvasfolio.category.item'))
+                ->where($db->quoteName('a.context') . ' = ' . $db->quote($associationsContext))
                 ->whereIn($db->quoteName('a.key'), $keys)
                 ->where($db->quoteName('c.extension') . ' = ' . $db->quote('com_canvasfolio'));
             $db->setQuery($groupQuery);
@@ -109,6 +122,11 @@ if ($assoc && $extensionassoc) {
         }
     }
 }
+
+$encodedAssocMap = json_encode($assocGroupMap, JSON_UNESCAPED_UNICODE);
+if ($encodedAssocMap === false) {
+    $encodedAssocMap = '{}';
+}
 ?>
 
 <form action="<?php echo Route::_('index.php?option=com_canvasfolio&view=category&layout=' . $layout . $tmpl . '&id=' . (int) $this->item->id); ?>"
@@ -117,7 +135,7 @@ if ($assoc && $extensionassoc) {
       id="item-form"
       aria-label="<?php echo Text::_('COM_CANVASFOLIO_CATEGORY_EDIT', true); ?>"
       class="form-validate"
-      data-canvasfolio-assoc-map="<?php echo htmlspecialchars(json_encode($assocGroupMap, JSON_UNESCAPED_UNICODE), ENT_QUOTES, 'UTF-8'); ?>">
+      data-canvasfolio-assoc-map="<?php echo htmlspecialchars($encodedAssocMap, ENT_QUOTES, 'UTF-8'); ?>">
 
     <?php echo LayoutHelper::render('joomla.edit.title_alias', $this); ?>
 
