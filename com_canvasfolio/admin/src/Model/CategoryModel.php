@@ -51,7 +51,7 @@ class CategoryModel extends AdminModel
      *
      * @var  string
      */
-   protected $associationsContext = 'com_categories.item';
+    protected $associationsContext = 'com_categories.item';
 
     /**
      * Method to test whether a record can be deleted.
@@ -171,9 +171,9 @@ class CategoryModel extends AdminModel
 
         $result->associations = [];
 
-         if ($this->getAssoc() && !empty($result->id)) {
+        if ($this->getAssoc() && !empty($result->id)) {
             $associations = Associations::getAssociations(
-                'com_categories',
+                'com_canvasfolio',
                 '#__categories',
                 $this->associationsContext,
                 (int) $result->id,
